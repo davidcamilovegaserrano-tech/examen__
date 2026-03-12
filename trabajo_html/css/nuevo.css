@@ -1,0 +1,377 @@
+/* ========================================
+   PLAYER.CSS - Reproductor Inmersivo
+   ======================================== */
+
+   .player-immersive {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-xl);
+    overflow-y: auto;
+}
+
+.player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.close-player {
+    background: none;
+    color: var(--color-text-secondary);
+    font-size: 1.5rem;
+    padding: var(--spacing-sm);
+    transition: color 0.2s;
+}
+
+.close-player:hover {
+    color: var(--color-text-primary);
+}
+
+.player-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.player-album-art {
+    width: 100%;
+    max-width: 450px;
+    aspect-ratio: 1;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-glow), var(--shadow-lg);
+    overflow: hidden;
+    background-color: var(--color-bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    margin: 0 auto;
+}
+
+.player-info {
+    max-width: 500px;
+}
+
+.player-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.player-info .artist {
+    font-size: 1.25rem;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.player-tracklist {
+    margin-top: var(--spacing-xl);
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-md);
+}
+
+.track-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.track-item:hover {
+    background-color: var(--color-bg-tertiary);
+}
+
+.track-item.active {
+    background-color: rgba(59, 130, 246, 0.2);
+}
+
+.track-number {
+    color: var(--color-text-secondary);
+    width: 30px;
+    text-align: center;
+}
+
+.track-item.active .track-number {
+    color: var(--color-accent);
+}
+
+.track-title {
+    flex: 1;
+    font-weight: 500;
+}
+
+.track-duration {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.player-footer {
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+    padding-top: var(--spacing-xl);
+}
+
+.player-progress {
+    width: 100%;
+    height: 6px;
+    background-color: var(--color-bg-tertiary);
+    border-radius: 3px;
+    cursor: pointer;
+    margin-bottom: var(--spacing-md);
+    position: relative;
+}
+
+.player-progress-fill {
+    height: 100%;
+    background-color: var(--color-accent);
+    border-radius: 3px;
+    width: 40%;
+}
+
+.player-progress:hover .player-progress-fill {
+    background-color: var(--color-accent-hover);
+}
+
+.player-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.player-main-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.player-main-controls button {
+    background: none;
+    color: var(--color-text-secondary);
+    font-size: 1.5rem;
+    transition: color 0.2s;
+}
+
+.player-main-controls button:hover {
+    color: var(--color-text-primary);
+}
+
+.player-main-controls .play-large {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.player-main-controls .play-large:hover {
+    background-color: var(--color-accent-hover);
+    transform: scale(1.1);
+}
+
+.buy-album-cta {
+    background-color: var(--color-bg-secondary);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    text-align: center;
+    margin-top: var(--spacing-xl);
+}
+
+.buy-album-cta p {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-secondary);
+}
+
+.up-next {
+    margin-top: var(--spacing-xl);
+}
+
+.up-next h3 {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 1024px) {
+    .player-main {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .player-album-art {
+        max-width: 300px;
+    }
+    
+    .player-tracklist {
+        max-width: 500px;
+        margin: var(--spacing-xl) auto 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .player-immersive {
+        padding: var(--spacing-md);
+    }
+    
+    .player-info h1 {
+        font-size: 1.75rem;
+    }
+    
+    .player-main-controls .play-large {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+@media (max-width: 375px) {
+    .player-album-art {
+        max-width: 250px;
+        font-size: 5rem;
+    }
+    
+    .player-actions {
+        flex-direction: column;
+    }
+}
+:root {
+ 
+    --color-bg-primary: #0f172a;
+    --color-bg-secondary: #1e293b;
+    --color-bg-tertiary: #334155;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #94a3b8;
+    --color-accent: #3b82f6;
+    --color-accent-hover: #2563eb;
+    --color-border: #475569;
+    --color-success: #10b981;
+    --color-error: #ef4444;
+    
+    
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+   
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-full: 500px;
+    
+    
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 40px rgba(59, 130, 246, 0.3);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    background: none;
+}
+
+
+ul, ol {
+    list-style: none;
+}
+
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+
+input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-bg-tertiary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-border);
+}
